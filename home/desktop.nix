@@ -32,6 +32,7 @@
     ./modules/openshot.nix
     ./modules/gimp.nix
     ./modules/droidcam.nix
+    ./modules/zip.nix
   ];
   home.packages = with pkgs; [ntfy-sh jq];
   home = {

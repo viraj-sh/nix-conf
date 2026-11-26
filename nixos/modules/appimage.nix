@@ -5,6 +5,7 @@
     package = pkgs.appimage-run.override {
       extraPkgs = pkgs: [
         pkgs.fontconfig
+        pkgs.sdl3
       ];
     };
   };

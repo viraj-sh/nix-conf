@@ -52,5 +52,21 @@ in {
       icon = "monkeytype";
       terminal = false;
     };
+    jupyterhub = {
+      name = "Jupyter Hub";
+      genericName = "Web App";
+      comment = "Use Jupyter Hub like an app";
+      exec = "${brave} --app=http://localhost:8000";
+      icon = "jupyter";
+      terminal = false;
+    };
+    udemy = {
+      name = "Udemy";
+      genericName = "Web App";
+      comment = "Use Udemy like an app";
+      exec = "${brave} --app=https://www.udemy.com/home/my-courses";
+      icon = "udemy";
+      terminal = false;
+    };
   };
 }

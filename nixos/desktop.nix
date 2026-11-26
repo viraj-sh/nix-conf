@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   imports = [
     ./modules/nix_settings.nix
     ./modules/hardware.nix
@@ -19,6 +19,8 @@
     ./modules/swap/desktop.nix
     ./modules/stylix.nix
     ./modules/appimage.nix
+    ./modules/localsend.nix
+    ./modules/jupyterhub.nix
   ];
   # Allow unfree
   nixpkgs.config.allowUnfree = true;
@@ -28,7 +30,10 @@
     "electron-42.11.18"
   ];
 
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [sdl3];
+  };
   programs.dconf.enable = true;
 
   # Set your time zone.

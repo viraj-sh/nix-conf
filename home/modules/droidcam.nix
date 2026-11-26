@@ -1,3 +1,6 @@
 {pkgs, ...}: {
-  home.packages = with pkgs; [droidcam];
+  home.packages = with pkgs; [
+    droidcam
+    android-tools
+  ];
 }
