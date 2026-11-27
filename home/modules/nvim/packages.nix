@@ -1,0 +1,34 @@
+{pkgs, ... } : {
+    home.packages = with pkgs; [
+    uv
+    python314
+    nodejs_26
+    fzf
+    lazygit
+    nixd
+    alejandra
+    lua-language-server
+    ruff
+    stylua
+    ty
+    shfmt
+    bash-language-server
+    gersemi
+    neocmakelsp
+    vscode-css-languageserver
+    biome
+    dockerfmt
+    docker-language-server
+    superhtml
+    prettier
+    vscode-json-languageserver
+    sqruff
+    sqls
+    tombi
+    lemminx
+    yaml-language-server
+    typescript-language-server
+    clang-tools
+    clang
+    ];
+}

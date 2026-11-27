@@ -7,7 +7,8 @@
     ./modules/git.nix
     ./modules/browser.nix
     ./modules/alacritty.nix
-    ./modules/nvim.nix
+    ./modules/nvim
+    # ./modules/nvim.nix
     ./modules/suckless.nix
     ./modules/zed.nix
     ./modules/shell.nix

@@ -68,5 +68,11 @@ in {
       icon = "udemy";
       terminal = false;
     };
+
+    typistify = {
+      name = "Typistify";
+      exec = "${pkgs.appimage-run}/bin/appimage-run /home/virajs-desktop/nix-conf/app-images/Typstify-v1.8.0-linux-amd64.AppImage";
+      terminal = false;
+    };
   };
 }
