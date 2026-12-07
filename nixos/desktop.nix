@@ -2,7 +2,7 @@
   imports = [
     ./modules/nix_settings.nix
     ./modules/hardware.nix
-    ./modules/boot.nix
+    ./modules/boot/desktop.nix
     ./modules/networking
     ./modules/networking/desktop.nix
     ./modules/users/desktop.nix

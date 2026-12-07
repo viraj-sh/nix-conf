@@ -1,7 +1,7 @@
 _: {
   imports = [
     ./modules/nix_settings.nix
-    ./modules/boot.nix
+    ./modules/boot/server.nix
     ./modules/networking
     ./modules/networking/server.nix
     ./modules/users/server.nix
