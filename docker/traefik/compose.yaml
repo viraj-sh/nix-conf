@@ -18,6 +18,7 @@ services:
         command:
             - "--entrypoints.web.address=:80"
             - "--entrypoints.dash.address=:8080"
+            - "--entrypoints.traefik.address=:9090"
             - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
             - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
             - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
