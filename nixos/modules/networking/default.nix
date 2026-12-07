@@ -1,8 +1,6 @@
-{...}: let
-in {
+_: {
   imports = [
   ];
-  networking.wireless.enable = true;
   networking.wireless.iwd.enable = false;
   networking.networkmanager.enable = true;
   networking.useDHCP = false;

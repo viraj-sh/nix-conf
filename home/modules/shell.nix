@@ -1,5 +1,9 @@
-{pkgs, ...}: {
-  imports = [];
+{ pkgs, osConfig, ... }:
+let
+  name = osConfig.networking.hostName;
+in
+{
+  imports = [ ];
 
   home.packages = with pkgs; [
     bash-preexec
@@ -22,7 +26,7 @@
       nenv = "nix-env -i";
 
       # NixOS rebuild with flake path
-      ns = "sudo nixos-rebuild switch --flake /home/virajs-desktop/nix-conf#virajs-desktop";
+      ns = "sudo nixos-rebuild switch --flake /home/${name}/nix-conf#${name}";
 
       # Suckless nix develop
       nds = "nix develop /home/virajs-desktop/nix-conf#suckless";

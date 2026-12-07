@@ -66,5 +66,29 @@
         }
       ];
     };
+
+
+    # ===================
+    # ==> Server Host<==
+    # ===================
+    nixosConfigurations."virajs-server" = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = {inherit self nixpkgs home-manager;};
+      modules = [
+        ./hosts/server
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.backupFileExtension = "backup";
+          home-manager.users.virajs-server = {...}: {
+            imports = [
+              ./home/server.nix
+              nvf.homeModules.default
+            ];
+          };
+        }
+      ];
+    };
   };
 }
