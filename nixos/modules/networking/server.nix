@@ -24,6 +24,7 @@ in
     "1.1.1.1"
     "8.8.8.8"
   ];
+  networking.firewall.allowedTCPPorts = [ 8080 ];
 
   networking.extraHosts = combinedHostEntry;
   networking.interfaces.enp3s0.wakeOnLan.enable = true;
