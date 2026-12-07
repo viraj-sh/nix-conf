@@ -119,14 +119,35 @@
       "keyColor": "green",
     },
     {
+      "type": "swap",
+      "key": "  ├─󰓅",
+      "keyColor": "green",
+    },
+    {
       "type": "disk",
       "key": "  ├─󰋊",
       "folders": "/",
       "keyColor": "green",
     },
     {
+      "type": "disk",
+      "key": "  ├─󰋊",
+      "folders": "/mnt/data",
+      "keyColor": "green",
+    },
+    {
       "type": "uptime",
-      "key": "  └─󰔚",
+      "key": "  ├─󰔚",
+      "keyColor": "green",
+    },
+    {
+      "type": "localip",
+      "key": "  ├─󰩠",
+      "keyColor": "green",
+    },
+    {
+      "type": "locale",
+      "key": "  └─󰗊",
       "keyColor": "green",
     },
     "break",

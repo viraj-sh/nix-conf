@@ -12,7 +12,7 @@
     ./modules/networking/server.nix
     ./modules/users/server.nix
     ./modules/mount/server.nix
-    ./modules/containers/brave
+    # ./modules/containers/brave
     ./modules/containers/nginx
     ./modules/containers/cloudflared
     ./modules/containers/vaultwarden
