@@ -7,8 +7,8 @@
     ./modules/git.nix
     ./modules/browser.nix
     ./modules/alacritty.nix
-    ./modules/nvim
-    # ./modules/nvim.nix
+    # ./modules/nvim
+    ./modules/nvim.nix
     ./modules/suckless.nix
     ./modules/zed.nix
     ./modules/shell.nix
@@ -39,7 +39,7 @@
   home = {
     username = "virajs-desktop";
     homeDirectory = lib.mkForce "/home/virajs-desktop";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
   programs.home-manager.enable = true;
   home.sessionPath = ["$HOME/.local/bin"];

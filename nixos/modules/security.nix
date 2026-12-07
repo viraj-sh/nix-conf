@@ -4,7 +4,8 @@
     polkit = {
       enable = true;
       package = pkgs.polkit;
-      debug = true;
+      # debug = true;
+      extraArgs = ["--debug"];
     };
     soteria.enable = true;
   };

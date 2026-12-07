@@ -5,6 +5,8 @@
     uv
     python314
     nodejs_26
+    gnumake
+    pnpm
     fzf
     lazygit
     nixd
@@ -227,7 +229,7 @@
           splitright = true;
           splitbelow = true;
           # --- typed attributes ---
-          wrap = false;
+          wrap = true;
           autoindent = true;
           tabstop = 2;
           shiftwidth = 2;

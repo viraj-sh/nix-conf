@@ -9,3 +9,4 @@ app-images
 # ...but keep compose.yaml and .env.example at any depth
 !/docker/**/compose.yaml
 !/docker/**/.env.example
+docker

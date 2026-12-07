@@ -6,7 +6,10 @@
   unstablePkgs = unstable.legacyPackages.${pkgs.system};
   brave = pkgs.lib.getExe unstablePkgs.brave-origin;
 in {
-  home.packages = with pkgs; [appimage-run fontconfig];
+  home.packages = with pkgs; [
+    appimage-run
+    fontconfig
+  ];
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
@@ -16,16 +19,28 @@ in {
       "x-scheme-handler/about" = "com.brave.Origin.desktop";
       "x-scheme-handler/unknown" = "com.brave.Origin.desktop";
       "inode/directory" = "pcmanfm.desktop";
+      "x-scheme-handler/claude" = "claude-desktop.desktop";
     };
   };
   xdg.desktopEntries = {
+    claude-desktop = {
+      name = "Claude";
+      exec = "claude-desktop %u";
+      terminal = false;
+      type = "Application";
+      mimeType = ["x-scheme-handler/claude"];
+      categories = ["Network"];
+    };
     whatsapp_web = {
       name = "Whatsapp Web";
       comment = "Whatsapp webapp";
       exec = "${brave} --app=https://web.whatsapp.com";
       icon = "whatsapp";
       terminal = false;
-      categories = ["Utility" "Application"];
+      categories = [
+        "Utility"
+        "Application"
+      ];
     };
     helium = {
       name = "Helium";
@@ -33,7 +48,10 @@ in {
       exec = "${pkgs.appimage-run}/bin/appimage-run /home/virajs-desktop/nix-conf/app-images/helium-0.21.1.1-x86_64.AppImage";
       icon = "helium";
       terminal = false;
-      categories = ["Utility" "Application"];
+      categories = [
+        "Utility"
+        "Application"
+      ];
     };
 
     sonyliv = {
@@ -66,6 +84,15 @@ in {
       comment = "Use Udemy like an app";
       exec = "${brave} --app=https://www.udemy.com/home/my-courses";
       icon = "udemy";
+      terminal = false;
+    };
+
+    figma = {
+      name = "Figma";
+      genericName = "Web App";
+      comment = "Use Figma like an app";
+      exec = "${brave} --app=https://www.figma.com";
+      icon = "figma";
       terminal = false;
     };
 
