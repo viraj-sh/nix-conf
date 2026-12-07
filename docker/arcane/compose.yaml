@@ -12,12 +12,18 @@ services:
             - ARCANE_APP_URL=http://localhost:3552
             - PUID=1000
             - PGID=1000
-            - ARCANE_ENCRYPTION_KEY=${ARCANE_KEY}
+            - ARCANE_ENCRYPTION_KEY=${ARCANE_ENCRYPTION_KEY}
             - ARCANE_PROJECTS_DIRECTORY=/opt/docker
         cgroup: host
         restart: unless-stopped
         networks:
             - proxy
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.arcane.rule=Host(`arcane.viraj.top`)"
+            - "traefik.http.routers.arcane.entrypoints=web"
+            - "traefik.http.services.arcane.loadbalancer.server.port=3552"
+
 networks:
     proxy:
         external: true
