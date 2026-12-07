@@ -17,6 +17,7 @@ services:
             - ~/docker/traefik/data/dynamic:/dynamic:ro
         command:
             - "--entrypoints.web.address=:80"
+            - "--entrypoints.dash.address=:8080"
             - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
             - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
             - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
@@ -33,7 +34,6 @@ services:
             - "--metrics.prometheus=true"
         labels:
             - "traefik.enable=true"
-            - "traefik.http.routers.dashboard.rule=Host(`dashboard.docker.localhost`)"
             - "traefik.http.routers.dashboard.entrypoints=websecure"
             - "traefik.http.routers.dashboard.service=api@internal"
             - "traefik.http.routers.dashboard.tls=true"
