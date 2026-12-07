@@ -22,7 +22,7 @@ services:
             - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
             - "--entrypoints.websecure.address=:443"
             - "--entrypoints.websecure.http.tls=true"
-            - "--providers.file.filename=/dynamic/tls.yaml"
+            # - "--providers.file.filename=/dynamic/tls.yaml"
             - "--providers.docker=true"
             - "--providers.docker.exposedbydefault=false"
             - "--providers.docker.network=proxy"
