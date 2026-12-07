@@ -27,7 +27,7 @@ services:
             - "--providers.docker.exposedbydefault=false"
             - "--providers.docker.network=proxy"
             - "--api.dashboard=true"
-            - "--api.insecure=true"
+            - "--api.insecure=false"
             - "--log.level=INFO"
             - "--accesslog=true"
             - "--metrics.prometheus=true"
