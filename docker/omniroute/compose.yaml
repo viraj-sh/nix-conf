@@ -4,7 +4,7 @@ services:
         container_name: omniroute-redis
         restart: unless-stopped
         volumes:
-            - ~/docker/omniroute/redis-data:/data
+            - redis-data:/data
         command: redis-server --save 60 1 --loglevel warning
         networks:
             - proxy
@@ -15,12 +15,11 @@ services:
         restart: unless-stopped
         depends_on:
             - redis
-        env_file: .env
         environment:
             - DATA_DIR=/app/data
             - REDIS_URL=redis://redis:6379
         volumes:
-            - ~/docker/omniroute/data:/app/data
+            - omniroute-data:/app/data
         networks:
             - proxy
         labels:
@@ -28,6 +27,10 @@ services:
             - "traefik.http.routers.omniroute.rule=Host(`omniroute.viraj.top`)"
             - "traefik.http.routers.omniroute.entrypoints=web"
             - "traefik.http.services.omniroute.loadbalancer.server.port=20128"
+
+volumes:
+    redis-data:
+    omniroute-data:
 
 networks:
     proxy:
