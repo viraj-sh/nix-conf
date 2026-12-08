@@ -2,8 +2,8 @@ services:
     arcane:
         image: ghcr.io/getarcaneapp/manager:latest
         container_name: arcane
-        ports:
-            - "3552:3552"
+        # ports:
+        #     - "3552:3552"
         volumes:
             - /run/user/1000/docker.sock:/var/run/docker.sock
             - ~/docker/arcane/data/arcane-data:/app/data
