@@ -6,6 +6,8 @@ services:
         volumes:
             - ~/docker/omniroute/data/redis-data:/data
         command: redis-server --save 60 1 --loglevel warning
+        networks:
+            - proxy
 
     omniroute:
         image: diegosouzapw/omniroute:latest
@@ -23,3 +25,14 @@ services:
             - "20129:20129"
         volumes:
             - ~/docker/omniroute/data:/app/data
+        networks:
+            - proxy
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.omniroute.rule=Host(`omniroute.viraj.top`)"
+            - "traefik.http.routers.omniroute.entrypoints=web"
+            - "traefik.http.services.omniroute.loadbalancer.server.port=20128"
+
+networks:
+    proxy:
+        external: true
