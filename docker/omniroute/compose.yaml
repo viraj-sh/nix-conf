@@ -4,26 +4,21 @@ services:
         container_name: omniroute-redis
         restart: unless-stopped
         volumes:
-            - ~/docker/omniroute/data/redis-data:/data
+            - ~/docker/omniroute/redis-data:/data
         command: redis-server --save 60 1 --loglevel warning
         networks:
             - proxy
 
     omniroute:
         image: diegosouzapw/omniroute:latest
-        user: "0:0"
         container_name: omniroute
         restart: unless-stopped
         depends_on:
             - redis
+        env_file: .env
         environment:
             - DATA_DIR=/app/data
             - REDIS_URL=redis://redis:6379
-            - PORT=20128
-            - API_PORT=20129
-        ports:
-            - "20128:20128"
-            - "20129:20129"
         volumes:
             - ~/docker/omniroute/data:/app/data
         networks:
