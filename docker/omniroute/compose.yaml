@@ -11,6 +11,7 @@ services:
 
     omniroute:
         image: diegosouzapw/omniroute:latest
+        user: "0:0"
         container_name: omniroute
         restart: unless-stopped
         depends_on:
