@@ -1,0 +1,16 @@
+services:
+    uptime-kuma:
+        container_name: uptimekuma
+        image: louislam/uptime-kuma:2-slim
+        restart: unless-stopped
+        volumes:
+            - uptimekuma-data:/app/data
+        # ports:
+        #   - "3001:3001"
+        networks:
+            - proxy
+volumes:
+    uptimekuma-data:
+networks:
+    proxy:
+        external: true

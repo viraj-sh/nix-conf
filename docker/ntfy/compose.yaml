@@ -1,0 +1,25 @@
+services:
+    ntfy:
+        image: binwiederhier/ntfy
+        container_name: ntfy
+        command:
+            - serve
+        environment:
+            - TZ=Asia/Kolkata
+        user: "1000:1000"
+        volumes:
+            - ntfy_cache:/var/cache/ntfy
+            - ntfy_config:/etc/ntfy
+        # ports:
+        #     - 8085:80
+        restart: unless-stopped
+        init: true
+        networks:
+            - proxy
+volumes:
+    ntfy_cache:
+    ntfy_config:
+
+networks:
+    proxy:
+        external: true

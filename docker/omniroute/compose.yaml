@@ -6,31 +6,44 @@ services:
         volumes:
             - redis-data:/data
         command: redis-server --save 60 1 --loglevel warning
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 10s
+            timeout: 5s
+            retries: 3
         networks:
             - proxy
-
     omniroute:
-        image: diegosouzapw/omniroute:latest
+        image: cheaperinference/omniroute:latest
         container_name: omniroute
         restart: unless-stopped
-        depends_on:
-            - redis
+        stop_grace_period: 40s
+        env_file: .env
         environment:
             - DATA_DIR=/app/data
             - REDIS_URL=redis://redis:6379
+        ports:
+            # Loopback-only by default. Override APP_BIND_HOST in .env to expose.
+            - "${DASHBOARD_PORT:-20128}:${DASHBOARD_PORT:-20128}"
+            - "${API_PORT:-20129}:${API_PORT:-20129}"
+            - "${LIVE_WS_PORT:-20132}:${LIVE_WS_PORT:-20132}"
         volumes:
             - omniroute-data:/app/data
+        depends_on:
+            redis:
+                condition: service_healthy
+        healthcheck:
+            test: ["CMD", "node", "healthcheck.mjs"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 180s
         networks:
             - proxy
-        labels:
-            - "traefik.enable=true"
-            - "traefik.http.routers.omniroute.rule=Host(`omniroute.viraj.top`)"
-            - "traefik.http.routers.omniroute.entrypoints=web"
-            - "traefik.http.services.omniroute.loadbalancer.server.port=20128"
-
 volumes:
     redis-data:
     omniroute-data:
+
 
 networks:
     proxy:
