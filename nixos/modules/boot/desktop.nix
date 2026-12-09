@@ -21,5 +21,5 @@
     plymouth.enable = false;
     kernel.sysctl."vm.swappiness" = 60;
   };
-  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
+  # boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
 }
