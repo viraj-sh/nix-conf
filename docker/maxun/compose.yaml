@@ -1,0 +1,147 @@
+services:
+    postgres:
+        image: postgres:18
+        container_name: maxun-postgres
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: ${DB_USER}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+            POSTGRES_DB: ${DB_NAME}
+        volumes:
+            - postgres18_data:/var/lib/postgresql
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+        networks:
+            - proxy
+        # ports:
+        #   - "127.0.0.1:5432:5432"
+
+    redis:
+        image: redis:7
+        container_name: maxun-redis
+        restart: unless-stopped
+        volumes:
+            - redis_data:/data
+        networks:
+            - proxy
+        # ports:
+        #   - "127.0.0.1:6379:6379"
+
+    minio:
+        # minio/minio was removed from Docker Hub; Silo is the maintained fork.
+        image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+        container_name: maxun-minio
+        restart: unless-stopped
+        environment:
+            MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
+            MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+        command: server /data --console-address :${MINIO_CONSOLE_PORT:-9001}
+        volumes:
+            - minio_data:/data
+        networks:
+            - proxy
+        # ports:
+        #   - "127.0.0.1:9000:9000"
+        #   - "127.0.0.1:9001:9001"
+
+    browser:
+        image: getmaxun/maxun-browser:latest
+        container_name: maxun-browser
+        restart: unless-stopped
+        environment:
+            NODE_ENV: production
+            DEBUG: pw:browser*
+            BROWSER_WS_PORT: ${BROWSER_WS_PORT:-3001}
+            BROWSER_HEALTH_PORT: ${BROWSER_HEALTH_PORT:-3002}
+            BROWSER_WS_HOST: ${BROWSER_WS_HOST:-browser}
+            BROWSER_SERVICE_TOKEN: ${BROWSER_SERVICE_TOKEN}
+            PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+        security_opt:
+            - seccomp:unconfined
+        shm_size: 2gb
+        cap_add:
+            - SYS_ADMIN
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "curl",
+                    "-f",
+                    "http://localhost:${BROWSER_HEALTH_PORT:-3002}/health",
+                ]
+            interval: 10s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+        networks:
+            - proxy
+        # ports:
+        #   - "127.0.0.1:3001:3001"
+        #   - "127.0.0.1:3002:3002"
+
+    backend:
+        image: getmaxun/maxun-backend:latest
+        container_name: maxun-backend
+        restart: unless-stopped
+        env_file: .env
+        environment:
+            BACKEND_URL: ${BACKEND_URL}
+            BROWSER_SERVICE_TOKEN: ${BROWSER_SERVICE_TOKEN}
+            PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+            PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 0
+            CI: "true"
+            CONTAINER: "true"
+            CHROMIUM_FLAGS: "--disable-gpu --no-sandbox --headless=new"
+            OPENAI_API_KEY: ${OPENAI_API_KEY}
+            OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+            OPENAI_MODEL: ${OPENAI_MODEL}
+            MAXUN_LLM_MODEL: ${MAXUN_LLM_MODEL}
+        security_opt:
+            - seccomp=unconfined
+        shm_size: 2gb
+        mem_limit: 6g
+        depends_on:
+            postgres:
+                condition: service_healthy
+            minio:
+                condition: service_started
+            redis:
+                condition: service_started
+            browser:
+                condition: service_healthy
+        volumes:
+            - /var/run/dbus:/var/run/dbus
+        networks:
+            - proxy
+        # ports:
+        #   - "127.0.0.1:8080:8080"
+
+    maxun:
+        # Frontend. Named "maxun" so Cloudflared can reach it at http://maxun:5173.
+        image: getmaxun/maxun-frontend:latest
+        container_name: maxun
+        restart: unless-stopped
+        env_file: .env
+        environment:
+            PUBLIC_URL: ${PUBLIC_URL}
+            BACKEND_URL: ${BACKEND_URL}
+            VITE_BACKEND_URL: ${VITE_BACKEND_URL}
+            VITE_PUBLIC_URL: ${VITE_PUBLIC_URL}
+        depends_on:
+            - backend
+        networks:
+            - proxy
+        # ports:
+        #   - "127.0.0.1:5173:5173"
+
+volumes:
+    postgres18_data:
+    minio_data:
+    redis_data:
+
+networks:
+    proxy:
+        external: true
