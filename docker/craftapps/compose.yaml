@@ -1,0 +1,24 @@
+services:
+    craft-apps:
+        image: lscr.io/linuxserver/craft-apps:latest
+        container_name: craft-apps
+        environment:
+            - PUID=1000
+            - PGID=1000
+            - TZ=Asia/Kolkata
+        volumes:
+            - craft_apps:/config
+        # ports:
+        #   - 3000:3000
+        #   - 3001:3001
+        shm_size: "1gb"
+        restart: unless-stopped
+        networks:
+            - proxy
+
+volumes:
+    craft_apps:
+
+networks:
+    proxy:
+        external: true
