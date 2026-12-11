@@ -1,5 +1,4 @@
 app-images
-
 # Ignore everything in docker/...
 /docker/*
 # ...but not the subdirectories themselves (so we can descend)...
@@ -8,4 +7,6 @@ app-images
 /docker/*/*
 # ...but keep compose.yaml and .env.example at any depth
 !/docker/**/compose.yaml
+!/docker/**/docker-compose.yaml
+!/docker/**/docker-compose.override.yaml
 !/docker/**/.env.example
