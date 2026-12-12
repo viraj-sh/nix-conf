@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SAVE_DIR="/mnt/data/Nextcloud/pictures/screenshots"
+SAVE_DIR="/mnt/data/nextcloud/pictures/screenshots"
 TMP_FILE="$(mktemp /tmp/screenshot-XXXXXX.png)"
 FINAL_NAME="$(date +%Y%m%d-%H%M%S).png"
 FINAL_PATH="$SAVE_DIR/$FINAL_NAME"
