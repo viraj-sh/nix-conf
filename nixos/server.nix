@@ -8,6 +8,7 @@ _: {
     ./modules/fonts.nix
     ./modules/virtualization.nix
     ./modules/jupyterhub.nix
+    ./modules/tailscale.nix
   ];
 
   # Set your time zone.

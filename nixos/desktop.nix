@@ -21,6 +21,7 @@
     ./modules/appimage.nix
     ./modules/localsend.nix
     ./modules/jupyterhub.nix
+    ./modules/tailscale.nix
   ];
   # Allow unfree
   nixpkgs.config.allowUnfree = true;
