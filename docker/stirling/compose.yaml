@@ -1,0 +1,27 @@
+services:
+    stirling-pdf:
+        image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
+        container_name: stirling
+        # ports:
+        #     - "8080:8080"
+        volumes:
+            - stirling-configs:/configs
+            - stirling-logs:/logs
+            - stirling-customFiles:/customFiles
+            - stirling-pipeline:/pipeline
+            - stirling-storage:/storage
+            - stirling-tessdata:/usr/share/tessdata
+        mem_limit: 4g
+        restart: unless-stopped
+        networks:
+            - proxy
+volumes:
+    stirling-configs:
+    stirling-logs:
+    stirling-customFiles:
+    stirling-pipeline:
+    stirling-storage:
+    stirling-tessdata:
+networks:
+    proxy:
+        external: true
