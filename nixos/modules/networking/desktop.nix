@@ -16,8 +16,10 @@ in {
       prefixLength = 24;
     }
   ];
-  networking.networkmanager.insertNameservers = [ "1.1.1.1" "8.8.8.8" ];
+  networking.networkmanager.insertNameservers = ["1.1.1.1" "8.8.8.8"];
   networking.firewall = {
     enable = true;
   };
+  services.resolved.enable = true;
+  networking.networkmanager.dns = "systemd-resolved";
 }
