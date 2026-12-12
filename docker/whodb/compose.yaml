@@ -1,0 +1,27 @@
+services:
+    whodb:
+        image: clidey/whodb:latest-compat
+        container_name: whodb
+        # ports:
+        #   - "8080:8080"
+        environment:
+            - WHODB_LOG_LEVEL=info
+            # Optional: keeps the encryption key out of /data.
+            # Generate once with: openssl rand -hex 32
+            - WHODB_ENCRYPTION_KEY=${WHODB_ENCRYPTION_KEY}
+        restart: unless-stopped
+        volumes:
+            # Your connections. Without this volume they are lost on every update.
+            - whodb-data:/data
+            # Optional: SQLite and DuckDB files, opened by name relative to /db.
+            - whodb-db:/db
+        networks:
+            - proxy
+
+volumes:
+    whodb-data:
+    whodb-db:
+
+networks:
+    proxy:
+        external: true
